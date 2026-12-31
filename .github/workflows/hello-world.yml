@@ -1,14 +1,12 @@
 
-name: My First Workflow
+name: Website Build
 
-on:
-  push:
+on: push
 
 jobs:
-  hello:
-    name: Say Hello
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print a message
-        run: echo "Hello! My first GitHub Actions workflow is working."
+      - name: Start Website Build
+        run: echo "Website build started"
