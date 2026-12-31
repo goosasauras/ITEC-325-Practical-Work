@@ -1,5 +1,12 @@
 
 # My ITEC325 Website
+What you want	Markdown
+Main heading	# Heading
+Smaller heading	## Heading
+Bold text	**Text**
+Bullet point	- Item
+Numbered list	1. Item
+Link github link:https://github.com/goosasauras/ITEC-325-Practical-Work.git
 
 ## Project Description
 
