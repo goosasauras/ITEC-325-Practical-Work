@@ -4,40 +4,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Login Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e9eff5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .login-container {
+            background-color: white;
+            padding: 35px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .show-password {
+            width: auto;
+            margin-top: 10px;
+        }
+    </style>
 </head>
+
 <body>
 
-    <header>
-        <h1>My Website</h1>
+    <div class="login-container">
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="login.html">Login</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
-
-    <main class="form-container">
         <h2>Login</h2>
 
-        <form>
-            <label>Email Address</label>
-            <input type="email" placeholder="Enter your email" required>
+        <form id="loginForm">
 
-            <label>Password</label>
-            <input type="password" placeholder="Enter your password" required>
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <label>
+                <input
+                    type="checkbox"
+                    class="show-password"
+                    id="showPassword"
+                >
+                Show Password
+            </label>
 
             <button type="submit">Login</button>
+
         </form>
 
-        <p>Don't have an account? Sign up here.</p>
-    </main>
+        <p id="message"></p>
 
-    <footer>
-        <p>&copy; 2026 My Website.</p>
-    </footer>
+    </div>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+
+        const message = document.getElementById("message");
+
+        const password = document.getElementById("password");
+
+        const showPassword = document.getElementById("showPassword");
+
+
+        // Show or hide password
+
+        showPassword.addEventListener("change", function() {
+
+            if (showPassword.checked) {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+
+        });
+
+
+        // Login button functionality
+
+        loginForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+
+            const userPassword = password.value;
+
+            if (email === "" || userPassword === "") {
+
+                message.textContent = "Please fill in all fields.";
+
+                message.style.color = "red";
+
+            } else {
+
+                message.textContent = "Login successful!";
+
+                message.style.color = "green";
+
+            }
+
+        });
+
+    </script>
 
 </body>
 </html>
